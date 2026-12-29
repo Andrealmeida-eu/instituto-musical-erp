@@ -1,0 +1,16 @@
+class LocalStorageService {
+    static adicionarItem(chave: string, valor: string): void {
+        if (typeof window !== "undefined") {
+
+            localStorage.setItem(chave, JSON.stringify(valor));
+        }
+    }
+
+    static obterItem(chave: string): string | null {
+        const item = localStorage.getItem(chave);
+        return JSON.stringify(item)
+
+    }
+}
+
+export default LocalStorageService;
