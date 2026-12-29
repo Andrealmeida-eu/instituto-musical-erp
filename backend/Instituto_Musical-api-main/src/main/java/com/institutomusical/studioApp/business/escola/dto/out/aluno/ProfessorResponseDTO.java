@@ -1,0 +1,31 @@
+package com.institutomusical.studioApp.business.escola.dto.out.aluno;
+
+
+import com.alangodoy.studioApp.business.escola.dto.out.instrumento.InstrumentoResponseDTO;
+import com.institutomusical.studioApp.infrastructure.enums.escola.StatusSoft;
+import lombok.*;
+
+import java.util.HashSet;
+import java.util.Set;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@Builder
+public class ProfessorResponseDTO {
+
+
+    private Long id;
+    private String nome;
+    private Long instrumentoId;
+    private String cpf;
+    private String email;
+    private StatusSoft statusEntity;
+    @Builder.Default
+    private Boolean ativo = true;
+    private String telefone;
+    @Builder.Default
+    private Set<InstrumentoResponseDTO> instrumentos = new HashSet<>();
+    private Set<Long> instrumentosIds;
+}
